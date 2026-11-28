@@ -139,6 +139,33 @@ public class ClaimController {
     }
 
     /**
+     * GET /api/claims/priority-stats
+     * Summary counts by priority level for the Admin Priority Claims Management dashboard.
+     */
+    @GetMapping("/priority-stats")
+    public ResponseEntity<ClaimPriorityStatsResponse> getPriorityStats() {
+        return ResponseEntity.ok(claimService.getPriorityStats());
+    }
+
+    /**
+     * GET /api/claims/priority-history
+     * Audit log of all manual priority changes across claims.
+     */
+    @GetMapping("/priority-history")
+    public ResponseEntity<List<ClaimPriorityHistoryResponse>> getAllPriorityHistory() {
+        return ResponseEntity.ok(claimService.getAllPriorityHistory());
+    }
+
+    /**
+     * GET /api/claims/{id}/priority-history
+     * Audit log of manual priority changes for a single claim.
+     */
+    @GetMapping("/{id}/priority-history")
+    public ResponseEntity<List<ClaimPriorityHistoryResponse>> getPriorityHistory(@PathVariable Long id) {
+        return ResponseEntity.ok(claimService.getPriorityHistory(id));
+    }
+
+    /**
      * GET /api/claims/{id}/status/stream
      * Server-Sent Events (SSE) endpoint to stream real-time claim status updates.
      */
@@ -191,6 +218,23 @@ public class ClaimController {
             @PathVariable Long id,
             @Valid @RequestBody ClaimStatusUpdateRequest request) {
         return ResponseEntity.ok(claimService.updateClaimStatus(id, request));
+    }
+
+    /**
+     * PATCH /api/claims/{id}/priority
+     * Admin-only endpoint to manually change claim priority and record an audit history entry.
+     */
+    @PatchMapping("/{id}/priority")
+    public ResponseEntity<ClaimResponse> updateClaimPriority(
+            @PathVariable Long id,
+            @Valid @RequestBody ClaimPriorityUpdateRequest request,
+            @RequestHeader(value = "X-Auth-User-Role", required = false) String userRole,
+            @RequestHeader(value = "X-Auth-User-Login", required = false) String userLogin) {
+
+        if (userRole == null || !userRole.equalsIgnoreCase("ADMIN")) {
+            throw new SecurityException("Only authorized administrators can modify claim priority.");
+        }
+        return ResponseEntity.ok(claimService.updateClaimPriority(id, request, userLogin));
     }
 
     /**

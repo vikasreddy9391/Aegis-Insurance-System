@@ -1,8 +1,8 @@
 export const MOCK_CUSTOMERS = {
   '123': {
     id: '123',
-    name: 'Sarah Jenkins',
-    email: 'sarah.jenkins@aegis-client.com',
+    name: 'Vikas Reddy',
+    email: 'vikasreddy@aegis-client.com',
     phone: '+1 (555) 234-8901',
     address: '742 Evergreen Terrace, Springfield, IL',
     memberSince: 'March 2021',
@@ -101,12 +101,12 @@ export const MOCK_CUSTOMERS = {
 export const MOCK_EMPLOYEES = {
   '2400030001': {
     id: '2400030001',
-    name: 'Marcus Vance',
+    name: 'Abhiram',
     role: 'Senior Claims Officer & Underwriter',
     department: 'Risk Assessment & Claims Adjudication',
     office: 'Chicago Regional Headquarters (Floor 14)',
     clearanceLevel: 'Level 3 Executive Authority',
-    email: 'm.vance@aegis-assurance.com',
+    email: 'abhiram@aegis-assurance.com',
     stats: {
       totalClaims: 184,
       pendingClaims: 8,
@@ -118,7 +118,7 @@ export const MOCK_EMPLOYEES = {
     pendingClaims: [
       {
         id: 'CLM-8042',
-        claimantName: 'Sarah Jenkins',
+        claimantName: 'Vikas Reddy',
         claimantId: '123',
         policyId: 'POL-98214',
         policyType: 'Health Shield',
@@ -132,7 +132,7 @@ export const MOCK_EMPLOYEES = {
       },
       {
         id: 'CLM-8049',
-        claimantName: 'David Miller',
+        claimantName: 'Harshith',
         claimantId: '456',
         policyId: 'POL-55421',
         policyType: 'Commercial Fleet',
@@ -176,7 +176,7 @@ export const MOCK_EMPLOYEES = {
     allClaims: [
       {
         id: 'CLM-8042',
-        claimant: 'Sarah Jenkins (123)',
+        claimant: 'Vikas Reddy (123)',
         policy: 'Health Shield (POL-98214)',
         amount: '$3,450.00',
         date: '2026-08-18',
@@ -184,7 +184,7 @@ export const MOCK_EMPLOYEES = {
       },
       {
         id: 'CLM-8049',
-        claimant: 'David Miller (456)',
+        claimant: 'Harshith (456)',
         policy: 'Commercial Fleet (POL-55421)',
         amount: '$8,900.00',
         date: '2026-08-20',

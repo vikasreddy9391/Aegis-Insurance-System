@@ -35,6 +35,11 @@ public class ClaimRequest {
 
     private LocalDate incidentDate;
 
+    private Boolean emergency;
+
+    @Size(max = 20, message = "Severity must not exceed 20 characters")
+    private String severity;
+
     // ──────────────────────────────────────────
     // Getters and Setters
     // ──────────────────────────────────────────
@@ -62,4 +67,10 @@ public class ClaimRequest {
 
     public LocalDate getIncidentDate() { return incidentDate; }
     public void setIncidentDate(LocalDate incidentDate) { this.incidentDate = incidentDate; }
+
+    public Boolean getEmergency() { return emergency; }
+    public void setEmergency(Boolean emergency) { this.emergency = emergency; }
+
+    public String getSeverity() { return severity; }
+    public void setSeverity(String severity) { this.severity = severity; }
 }

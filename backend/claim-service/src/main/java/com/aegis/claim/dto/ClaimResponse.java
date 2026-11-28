@@ -26,6 +26,12 @@ public class ClaimResponse {
     private LocalDate incidentDate;
     private LocalDate submissionDate;
     private LocalDate resolutionDate;
+    private Boolean emergency;
+    private String severity;
+    private String latestUpdate;
+    private ClaimPriority previousPriority;
+    private String priorityChangedBy;
+    private LocalDateTime priorityChangedAt;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
@@ -114,6 +120,24 @@ public class ClaimResponse {
     public LocalDate getResolutionDate() { return resolutionDate; }
     public void setResolutionDate(LocalDate resolutionDate) { this.resolutionDate = resolutionDate; }
 
+    public Boolean getEmergency() { return emergency; }
+    public void setEmergency(Boolean emergency) { this.emergency = emergency; }
+
+    public String getSeverity() { return severity; }
+    public void setSeverity(String severity) { this.severity = severity; }
+
+    public String getLatestUpdate() { return latestUpdate; }
+    public void setLatestUpdate(String latestUpdate) { this.latestUpdate = latestUpdate; }
+
+    public ClaimPriority getPreviousPriority() { return previousPriority; }
+    public void setPreviousPriority(ClaimPriority previousPriority) { this.previousPriority = previousPriority; }
+
+    public String getPriorityChangedBy() { return priorityChangedBy; }
+    public void setPriorityChangedBy(String priorityChangedBy) { this.priorityChangedBy = priorityChangedBy; }
+
+    public LocalDateTime getPriorityChangedAt() { return priorityChangedAt; }
+    public void setPriorityChangedAt(LocalDateTime priorityChangedAt) { this.priorityChangedAt = priorityChangedAt; }
+
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 
@@ -145,6 +169,12 @@ public class ClaimResponse {
         private LocalDate incidentDate;
         private LocalDate submissionDate;
         private LocalDate resolutionDate;
+        private Boolean emergency;
+        private String severity;
+        private String latestUpdate;
+        private ClaimPriority previousPriority;
+        private String priorityChangedBy;
+        private LocalDateTime priorityChangedAt;
         private LocalDateTime createdAt;
         private LocalDateTime updatedAt;
 
@@ -164,14 +194,27 @@ public class ClaimResponse {
         public Builder incidentDate(LocalDate incidentDate) { this.incidentDate = incidentDate; return this; }
         public Builder submissionDate(LocalDate submissionDate) { this.submissionDate = submissionDate; return this; }
         public Builder resolutionDate(LocalDate resolutionDate) { this.resolutionDate = resolutionDate; return this; }
+        public Builder emergency(Boolean emergency) { this.emergency = emergency; return this; }
+        public Builder severity(String severity) { this.severity = severity; return this; }
+        public Builder latestUpdate(String latestUpdate) { this.latestUpdate = latestUpdate; return this; }
+        public Builder previousPriority(ClaimPriority previousPriority) { this.previousPriority = previousPriority; return this; }
+        public Builder priorityChangedBy(String priorityChangedBy) { this.priorityChangedBy = priorityChangedBy; return this; }
+        public Builder priorityChangedAt(LocalDateTime priorityChangedAt) { this.priorityChangedAt = priorityChangedAt; return this; }
         public Builder createdAt(LocalDateTime createdAt) { this.createdAt = createdAt; return this; }
         public Builder updatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; return this; }
 
         public ClaimResponse build() {
-            return new ClaimResponse(id, claimNumber, category, status, priority, customerId,
+            ClaimResponse r = new ClaimResponse(id, claimNumber, category, status, priority, customerId,
                     policyId, policyNumber, claimedAmount, approvedAmount, description,
                     stage, rejectionReason, incidentDate, submissionDate, resolutionDate,
                     createdAt, updatedAt);
+            r.setEmergency(emergency);
+            r.setSeverity(severity);
+            r.setLatestUpdate(latestUpdate);
+            r.setPreviousPriority(previousPriority);
+            r.setPriorityChangedBy(priorityChangedBy);
+            r.setPriorityChangedAt(priorityChangedAt);
+            return r;
         }
     }
 }

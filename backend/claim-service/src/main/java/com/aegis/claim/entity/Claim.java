@@ -70,6 +70,25 @@ public class Claim {
     @Column(name = "resolution_date")
     private LocalDate resolutionDate;
 
+    @Column(name = "emergency")
+    private Boolean emergency = false;
+
+    @Column(name = "severity", length = 20)
+    private String severity;
+
+    @Column(name = "latest_update", length = 500)
+    private String latestUpdate;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "previous_priority", length = 15)
+    private ClaimPriority previousPriority;
+
+    @Column(name = "priority_changed_by", length = 100)
+    private String priorityChangedBy;
+
+    @Column(name = "priority_changed_at")
+    private LocalDateTime priorityChangedAt;
+
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
@@ -121,13 +140,19 @@ public class Claim {
             this.status = ClaimStatus.SUBMITTED;
         }
         if (this.priority == null) {
-            this.priority = ClaimPriority.NORMAL;
+            this.priority = ClaimPriority.MEDIUM;
+        }
+        if (this.emergency == null) {
+            this.emergency = false;
         }
         if (this.submissionDate == null) {
             this.submissionDate = LocalDate.now();
         }
         if (this.stage == null) {
             this.stage = "Initial Review";
+        }
+        if (this.latestUpdate == null) {
+            this.latestUpdate = "Claim submitted with " + this.priority + " priority";
         }
     }
 
@@ -188,6 +213,24 @@ public class Claim {
     public LocalDate getResolutionDate() { return resolutionDate; }
     public void setResolutionDate(LocalDate resolutionDate) { this.resolutionDate = resolutionDate; }
 
+    public Boolean getEmergency() { return emergency; }
+    public void setEmergency(Boolean emergency) { this.emergency = emergency; }
+
+    public String getSeverity() { return severity; }
+    public void setSeverity(String severity) { this.severity = severity; }
+
+    public String getLatestUpdate() { return latestUpdate; }
+    public void setLatestUpdate(String latestUpdate) { this.latestUpdate = latestUpdate; }
+
+    public ClaimPriority getPreviousPriority() { return previousPriority; }
+    public void setPreviousPriority(ClaimPriority previousPriority) { this.previousPriority = previousPriority; }
+
+    public String getPriorityChangedBy() { return priorityChangedBy; }
+    public void setPriorityChangedBy(String priorityChangedBy) { this.priorityChangedBy = priorityChangedBy; }
+
+    public LocalDateTime getPriorityChangedAt() { return priorityChangedAt; }
+    public void setPriorityChangedAt(LocalDateTime priorityChangedAt) { this.priorityChangedAt = priorityChangedAt; }
+
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 
@@ -219,6 +262,12 @@ public class Claim {
         private LocalDate incidentDate;
         private LocalDate submissionDate;
         private LocalDate resolutionDate;
+        private Boolean emergency;
+        private String severity;
+        private String latestUpdate;
+        private ClaimPriority previousPriority;
+        private String priorityChangedBy;
+        private LocalDateTime priorityChangedAt;
         private LocalDateTime createdAt;
         private LocalDateTime updatedAt;
 
@@ -238,14 +287,27 @@ public class Claim {
         public Builder incidentDate(LocalDate incidentDate) { this.incidentDate = incidentDate; return this; }
         public Builder submissionDate(LocalDate submissionDate) { this.submissionDate = submissionDate; return this; }
         public Builder resolutionDate(LocalDate resolutionDate) { this.resolutionDate = resolutionDate; return this; }
+        public Builder emergency(Boolean emergency) { this.emergency = emergency; return this; }
+        public Builder severity(String severity) { this.severity = severity; return this; }
+        public Builder latestUpdate(String latestUpdate) { this.latestUpdate = latestUpdate; return this; }
+        public Builder previousPriority(ClaimPriority previousPriority) { this.previousPriority = previousPriority; return this; }
+        public Builder priorityChangedBy(String priorityChangedBy) { this.priorityChangedBy = priorityChangedBy; return this; }
+        public Builder priorityChangedAt(LocalDateTime priorityChangedAt) { this.priorityChangedAt = priorityChangedAt; return this; }
         public Builder createdAt(LocalDateTime createdAt) { this.createdAt = createdAt; return this; }
         public Builder updatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; return this; }
 
         public Claim build() {
-            return new Claim(id, claimNumber, category, status, priority, customerId,
+            Claim c = new Claim(id, claimNumber, category, status, priority, customerId,
                     policyId, policyNumber, claimedAmount, approvedAmount, description,
                     stage, rejectionReason, incidentDate, submissionDate, resolutionDate,
                     createdAt, updatedAt);
+            c.setEmergency(emergency);
+            c.setSeverity(severity);
+            c.setLatestUpdate(latestUpdate);
+            c.setPreviousPriority(previousPriority);
+            c.setPriorityChangedBy(priorityChangedBy);
+            c.setPriorityChangedAt(priorityChangedAt);
+            return c;
         }
     }
 }

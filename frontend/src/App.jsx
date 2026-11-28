@@ -33,6 +33,8 @@ export default function App() {
     }
   };
 
+  const role = currentUser?.role?.toLowerCase();
+
   return (
     <BrowserRouter>
       <Routes>
@@ -49,10 +51,12 @@ export default function App() {
         <Route
           path="/customer"
           element={
-            currentUser?.role === 'customer' || !currentUser ? (
-              <CustomerDashboard onLogout={handleLogout} />
-            ) : (
+            role === 'customer' ? (
+              <CustomerDashboard currentUser={currentUser} onLogout={handleLogout} />
+            ) : role === 'admin' ? (
               <Navigate to="/admin" replace />
+            ) : (
+              <Navigate to="/login" replace />
             )
           }
         />
@@ -61,10 +65,12 @@ export default function App() {
         <Route
           path="/admin"
           element={
-            currentUser?.role === 'admin' || !currentUser ? (
-              <AdminDashboard onLogout={handleLogout} />
-            ) : (
+            role === 'admin' ? (
+              <AdminDashboard currentUser={currentUser} onLogout={handleLogout} />
+            ) : role === 'customer' ? (
               <Navigate to="/customer" replace />
+            ) : (
+              <Navigate to="/login" replace />
             )
           }
         />

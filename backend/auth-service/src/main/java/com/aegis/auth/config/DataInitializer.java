@@ -28,8 +28,8 @@ public class DataInitializer implements CommandLineRunner {
         if (!userRepository.existsByLoginId("123")) {
             User customer = User.builder()
                     .loginId("123")
-                    .name("Sarah Jenkins")
-                    .email("sarah.jenkins@aegis-client.com")
+                    .name("Vikas Reddy")
+                    .email("vikasreddy@aegis-client.com")
                     .password(passwordEncoder.encode("password123"))
                     .role(Role.CUSTOMER)
                     .phone("+1 (555) 234-8901")
@@ -43,8 +43,8 @@ public class DataInitializer implements CommandLineRunner {
         if (!userRepository.existsByLoginId("2400030001")) {
             User admin = User.builder()
                     .loginId("2400030001")
-                    .name("Marcus Vance")
-                    .email("m.vance@aegis-assurance.com")
+                    .name("Abhiram")
+                    .email("abhiram@aegis-assurance.com")
                     .password(passwordEncoder.encode("admin123"))
                     .role(Role.ADMIN)
                     .phone("+1 (555) 890-1234")
@@ -52,6 +52,21 @@ public class DataInitializer implements CommandLineRunner {
                     .build();
             userRepository.save(admin);
             logger.info("Pre-seeded demo admin/officer: loginId=2400030001, password=admin123");
+        }
+
+        // Pre-seed Additional Demo Customer if not already present
+        if (!userRepository.existsByLoginId("456")) {
+            User customer2 = User.builder()
+                    .loginId("456")
+                    .name("Harshith")
+                    .email("harshith@aegis-client.com")
+                    .password(passwordEncoder.encode("password123"))
+                    .role(Role.CUSTOMER)
+                    .phone("+1 (555) 345-6789")
+                    .enabled(true)
+                    .build();
+            userRepository.save(customer2);
+            logger.info("Pre-seeded demo customer: loginId=456, password=password123");
         }
     }
 }

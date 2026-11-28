@@ -1,0 +1,87 @@
+AEGIS INSURANCE SYSTEM - REST API TEST URLS
+
+Gateway base URL: http://localhost:8080
+Direct service URLs:
+  Auth service:     http://localhost:8081
+  Policy service:   http://localhost:8082
+  Claim service:    http://localhost:8083
+  Approval service: http://localhost:8084
+
+Gateway requests for policy, claim, and approval endpoints require this header:
+  Authorization: Bearer <JWT_TOKEN>
+
+Get a token by registering or logging in through the auth endpoints below.
+Replace values in {braces} with actual database IDs or record numbers.
+
+AUTHENTICATION
+POST   http://localhost:8080/api/auth/register
+POST   http://localhost:8080/api/auth/login
+GET    http://localhost:8080/api/auth/validate
+POST   http://localhost:8080/api/auth/validate
+GET    http://localhost:8080/api/auth/me
+GET    http://localhost:8080/api/auth/health
+
+POLICIES
+POST   http://localhost:8080/api/policies
+GET    http://localhost:8080/api/policies
+GET    http://localhost:8080/api/policies?status=ACTIVE
+GET    http://localhost:8080/api/policies?category=HEALTH
+GET    http://localhost:8080/api/policies/{id}
+GET    http://localhost:8080/api/policies/number/{policyNumber}
+GET    http://localhost:8080/api/policies/customer/{customerId}
+GET    http://localhost:8080/api/policies/customer/{customerId}?status=ACTIVE
+GET    http://localhost:8080/api/policies/status/{status}
+GET    http://localhost:8080/api/policies/category/{category}
+PUT    http://localhost:8080/api/policies/{id}
+PATCH  http://localhost:8080/api/policies/{id}/status
+PATCH  http://localhost:8080/api/policies/{id}/cancel
+DELETE http://localhost:8080/api/policies/{id}
+
+CLAIMS
+POST   http://localhost:8080/api/claims
+GET    http://localhost:8080/api/claims
+GET    http://localhost:8080/api/claims?status=SUBMITTED
+GET    http://localhost:8080/api/claims?category=MEDICAL
+GET    http://localhost:8080/api/claims?priority=NORMAL
+GET    http://localhost:8080/api/claims/{id}
+GET    http://localhost:8080/api/claims/number/{claimNumber}
+GET    http://localhost:8080/api/claims/customer/{customerId}
+GET    http://localhost:8080/api/claims/policy/{policyId}
+GET    http://localhost:8080/api/claims/status/{status}
+GET    http://localhost:8080/api/claims/category/{category}
+GET    http://localhost:8080/api/claims/priority/{priority}
+GET    http://localhost:8080/api/claims/{id}/status/stream
+PUT    http://localhost:8080/api/claims/{id}
+PATCH  http://localhost:8080/api/claims/{id}/status
+PATCH  http://localhost:8080/api/claims/{id}/adjudicate
+PATCH  http://localhost:8080/api/claims/{id}/cancel
+DELETE http://localhost:8080/api/claims/{id}
+
+APPROVALS
+POST   http://localhost:8080/api/approvals
+GET    http://localhost:8080/api/approvals
+GET    http://localhost:8080/api/approvals?status=PENDING
+GET    http://localhost:8080/api/approvals?type=CLAIM_SETTLEMENT
+GET    http://localhost:8080/api/approvals?priority=NORMAL
+GET    http://localhost:8080/api/approvals/{id}
+GET    http://localhost:8080/api/approvals/number/{approvalNumber}
+GET    http://localhost:8080/api/approvals/customer/{customerId}
+GET    http://localhost:8080/api/approvals/customer/{customerId}?status=PENDING
+GET    http://localhost:8080/api/approvals/claim/{claimId}
+GET    http://localhost:8080/api/approvals/policy/{policyId}
+GET    http://localhost:8080/api/approvals/status/{status}
+GET    http://localhost:8080/api/approvals/type/{type}
+GET    http://localhost:8080/api/approvals/priority/{priority}
+GET    http://localhost:8080/api/approvals/reviewer/{reviewerId}
+PUT    http://localhost:8080/api/approvals/{id}
+PATCH  http://localhost:8080/api/approvals/{id}/decide
+PATCH  http://localhost:8080/api/approvals/{id}/remarks
+PATCH  http://localhost:8080/api/approvals/{id}/withdraw
+DELETE http://localhost:8080/api/approvals/{id}
+
+POST, PUT, and PATCH requests that accept data should use Body > raw > JSON
+in Postman and set Content-Type: application/json.
+
+Gateway routing uses Eureka service discovery. For gateway URLs, start Eureka
+and the relevant services. You can call a service directly by replacing
+localhost:8080 with its direct service port listed above.
